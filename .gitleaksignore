@@ -2,3 +2,4 @@
 # BasicCredentialHandler assigns a constructor parameter, with no literal credential.
 # Ignore only this finding in this commit; keep all other findings enabled.
 a0ac9fc5e500ef8fc5045b15e934678116b5a662:dist/index.js.map:generic-password:1
+2794cd0aa5b7ca6d03e0dcd131a452b9944a115c:dist/index.js.map:generic-password:1
