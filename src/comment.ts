@@ -25,15 +25,16 @@ export const removeComments = (
   id: string,
   context: Context,
 ): Promise<unknown> =>
-  context.octokit.rest.issues
-    .listComments({
+  context.octokit
+    .paginate(context.octokit.rest.issues.listComments, {
       issue_number: context.issue_number,
       repo: context.repo,
       owner: context.owner,
+      per_page: 100,
     })
     .then(comments =>
       Promise.all(
-        comments.data
+        comments
           .filter(isCommentSigned(id))
           .map(comment => ({
             repo: context.repo,

@@ -37512,13 +37512,14 @@ const UNIQUE_ID = "1c3c3b02-bb4e-46f1-a516-90d8ab4261b6";
 const getSignature = (id) => `<!-- ${UNIQUE_ID}:${id} -->`;
 const signComment = (id, body) => body.concat("\n").concat(getSignature(id));
 const isCommentSigned = (id) => (comment) => !!comment.body?.includes(getSignature(id));
-const removeComments = (id, context) => context.octokit.rest.issues
-    .listComments({
+const removeComments = (id, context) => context.octokit
+    .paginate(context.octokit.rest.issues.listComments, {
     issue_number: context.issue_number,
     repo: context.repo,
     owner: context.owner,
+    per_page: 100,
 })
-    .then(comments => Promise.all(comments.data
+    .then(comments => Promise.all(comments
     .filter(isCommentSigned(id))
     .map(comment => ({
     repo: context.repo,
