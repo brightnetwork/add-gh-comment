@@ -6,13 +6,13 @@ const numberOfCommentsMatching = (
   context: PullRequestEvent,
   regexp: RegExp,
 ): Promise<number> =>
-  github.rest.issues
-    .listComments({
+  github
+    .paginate(github.rest.issues.listComments, {
       issue_number: context.pull_request.number,
       repo: context.repository.name,
       owner: context.repository.owner.login,
+      per_page: 100,
     })
-    .then(result => result.data)
     .then(comments => comments.filter(c => c.body?.includes(UNIQUE_ID)))
     .then(comments => comments.filter(c => c.body?.match(regexp)))
     .then(comments => comments.length);
