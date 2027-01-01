@@ -22,24 +22,24 @@
     "@types/ejs": "^3.1.5",
     "@types/jest": "^27.5.0",
     "@types/node": "^25.9.1",
-    "@typescript-eslint/eslint-plugin": "^8.70.1",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
     "@typescript-eslint/parser": "^8.70.1",
-    "@vercel/ncc": "^0.45.0",
+    "@vercel/ncc": "^0.45.1",
     "eslint": "^8.54.0",
-    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-github": "^5.1.8",
-    "eslint-plugin-jest": "^29.17.0",
+    "eslint-plugin-jest": "^29.18.3",
     "eslint-plugin-prettier": "^5.5.7",
     "jest": "^30.5.2",
-    "js-yaml": "^5.5.1",
-    "prettier": "^3.4.2",
+    "js-yaml": "^5.6.1",
+    "prettier": "^3.10.3",
     "ts-jest": "^29.4.15",
     "typescript": "^5.7.2"
   },
   "dependencies": {
-    "@actions/core": "^3.0.0",
+    "@actions/core": "^3.0.1",
     "@actions/github": "^9.1.1",
     "@octokit/webhooks-definitions": "^3.67.3",
-    "ejs": "^7.0.1"
+    "ejs": "^7.0.2"
   }
 }
